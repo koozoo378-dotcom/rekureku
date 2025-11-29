@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>体操動画で体を動かしましょう</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <header role="banner">
+        <a href="index.html" aria-label="ホームへ戻る">🏠 ホームへ戻る</a>
+    </header>
+
+    <div class="container" role="main">
+        <h2>🤸 体操動画でリフレッシュ</h2>
+        <p>身体の状態に合った体操を選んで、大きなボタンで操作しましょう。</p>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <button class="video-select-button" onclick="loadVideo('dQw4w9WgXcQ')" aria-label="座ってできる体操">座ってできる体操</button>
+            <button class="video-select-button" onclick="loadVideo('u5r4m2f_J6k')" aria-label="立って行うストレッチ">立って行うストレッチ</button>
+        </div>
+
+        <div id="player" style="margin: 0 auto; width: 100%; max-width: 600px; aspect-ratio: 16 / 9;">
+            </div>
+
+        <div style="text-align: center;">
+            <button class="video-control-button" id="play-pause-btn" onclick="togglePlayPause()" aria-label="再生と一時停止">
+                ▶ 再生 / ⏸ 一時停止
+            </button>
+        </div>
+
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    <script>
+        let player;
+        // 注意: YouTubeの規約上、動画IDは適切なものに変更してください
+        const defaultVideoId = 'tK0nB-kS4H8'; // 介護予防体操などの動画IDに変更してください
+
+        // 1. APIコードのダウンロードが完了したときに呼ばれる関数
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('player', {
+                height: '100%',
+                width: '100%',
+                videoId: defaultVideoId,
+                playerVars: {
+                    'playsinline': 1,
+                    'controls': 0, // YouTube標準のコントロールを非表示にする
+                    'disablekb': 1, // キーボード操作を無効にする
+                    'rel': 0 // 関連動画を表示しない
+                },
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        }
+
+        // 2. プレイヤーの準備が完了したときに呼ばれる関数
+        function onPlayerReady(event) {
+            // 特に自動再生は行いません
+        }
+
+        // 3. 動画の再生/一時停止を切り替える関数
+        function togglePlayPause() {
+            if (player.getPlayerState() === YT.PlayerState.PLAYING) {
+                player.pauseVideo();
+            } else {
+                player.playVideo();
+            }
+        }
+
+        // 4. 新しい動画IDを読み込む関数
+        function loadVideo(videoId) {
+            player.loadVideoById(videoId);
+        }
+    </script>
+</body>
+</html>

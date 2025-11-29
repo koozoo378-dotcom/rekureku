@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>脳トレ：足し算チャレンジ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header role="banner">
+        <a href="index.html" aria-label="ホームへ戻る">🏠 ホームへ戻る</a>
+    </header>
+
+    <div class="container" role="main">
+        <h2>🧠 脳トレチャレンジ (足し算)</h2>
+        <p>答えを下にある数字ボタンで入力してください。</p>
+
+        <div id="problem-area" aria-live="polite">
+            </div>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <p style="font-size: 1.5rem; font-weight: bold;">あなたの答え: <span id="answer-display"></span></p>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+            <button class="keypad-button" onclick="inputAnswer(7)">7</button>
+            <button class="keypad-button" onclick="inputAnswer(8)">8</button>
+            <button class="keypad-button" onclick="inputAnswer(9)">9</button>
+            <button class="keypad-button" onclick="inputAnswer(4)">4</button>
+            <button class="keypad-button" onclick="inputAnswer(5)">5</button>
+            <button class="keypad-button" onclick="inputAnswer(6)">6</button>
+            <button class="keypad-button" onclick="inputAnswer(1)">1</button>
+            <button class="keypad-button" onclick="inputAnswer(2)">2</button>
+            <button class="keypad-button" onclick="inputAnswer(3)">3</button>
+            <button class="keypad-button" style="background-color: #6C757D;" onclick="clearAnswer()">消す</button>
+            <button class="keypad-button" onclick="inputAnswer(0)">0</button>
+            <button class="keypad-button" style="background-color: #FFD166;" onclick="checkAnswer()">答え合わせ</button>
+        </div>
+
+        <div id="result-message" style="text-align: center; margin-top: 20px; font-size: 2rem; font-weight: bold; color: #DC3545;" aria-live="assertive">
+            </div>
+
+    </div>
+
+    <script>
+        let correctAnswer;
+        let currentInput = "";
+        const problemArea = document.getElementById('problem-area');
+        const answerDisplay = document.getElementById('answer-display');
+        const resultMessage = document.getElementById('result-message');
+
+        // ランダムな足し算問題を生成 (簡単な二桁)
+        function generateProblem() {
+            // 20から49の範囲で乱数を生成 (計算が複雑すぎないように)
+            const num1 = Math.floor(Math.random() * 30) + 20;
+            const num2 = Math.floor(Math.random() * 30) + 20;
+            
+            correctAnswer = num1 + num2;
+            problemArea.innerHTML = `${num1} + ${num2} = ?`;
+            currentInput = "";
+            answerDisplay.textContent = "";
+            resultMessage.textContent = "";
+        }
+
+        // 数字ボタンが押されたときの処理
+        function inputAnswer(number) {
+            if (currentInput.length < 3) { // 桁数を制限
+                currentInput += number.toString();
+                answerDisplay.textContent = currentInput;
+            }
+        }
+
+        // 「消す」ボタンが押されたときの処理
+        function clearAnswer() {
+            currentInput = "";
+            answerDisplay.textContent = "";
+            resultMessage.textContent = "";
+        }
+
+        // 「答え合わせ」ボタンが押されたときの処理
+        function checkAnswer() {
+            const userAnswer = parseInt(currentInput);
+            
+            if (currentInput === "") {
+                resultMessage.textContent = "数字を入力してください。";
+                resultMessage.style.color = '#DC3545'; // 赤
+                return;
+            }
+
+            if (userAnswer === correctAnswer) {
+                resultMessage.textContent = "🎉 正解です！すごい！";
+                resultMessage.style.color = '#28A745'; // 緑
+                // 少し遅延させて次の問題へ
+                setTimeout(generateProblem, 2000); 
+            } else {
+                resultMessage.textContent = "残念、ちがいます。もう一度がんばりましょう。";
+                resultMessage.style.color = '#DC3545'; // 赤
+                // 不正解の場合は入力だけクリア
+                currentInput = "";
+                answerDisplay.textContent = "";
+            }
+        }
+
+        // ページ読み込み時に最初の問題を生成
+        window.onload = generateProblem;
+    </script>
+</body>
+</html>

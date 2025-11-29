@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塗り絵チャレンジ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header role="banner">
+        <a href="index.html" aria-label="ホームへ戻る">🏠 ホームへ戻る</a>
+    </header>
+
+    <div class="container" role="main">
+        <h2>🎨 塗り絵をしましょう</h2>
+
+        <div style="text-align: center; margin-bottom: 20px;">
+            <p style="font-size: 1.2rem; font-weight: bold;">色を選んでください:</p>
+            <button class="color-palette-button palette-red" onclick="setColor('#FF6347')">あか</button>
+            <button class="color-palette-button palette-blue" onclick="setColor('#4682B4')">あお</button>
+            <button class="color-palette-button palette-yellow" onclick="setColor('#FFD700')">きいろ</button>
+            <button class="color-palette-button" style="background-color: #28A745;" onclick="setColor('#28A745')">みどり</button>
+        </div>
+
+        <div style="text-align: center;">
+            <canvas id="coloring-canvas" width="600" height="400" role="img" aria-label="塗り絵をするためのキャンバス"></canvas>
+            <p style="margin-top: 10px;">🎨 色を選んで、キャンバスをタップ/クリックしてください。</p>
+        </div>
+        
+    </div>
+
+    <script>
+        const canvas = document.getElementById('coloring-canvas');
+        const ctx = canvas.getContext('2d');
+        let currentColor = '#111'; // 初期色は黒
+
+        // 初期の下絵（リンゴの輪郭）を描画
+        function drawInitialOutline() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // クリア
+            ctx.strokeStyle = '#111';
+            ctx.lineWidth = 5;
+
+            // 大きな丸を描画 (リンゴのイメージ)
+            ctx.beginPath();
+            ctx.arc(300, 250, 100, 0, Math.PI * 2);
+            ctx.stroke();
+            
+            // 葉っぱのイメージ
+            ctx.fillStyle = '#111';
+            ctx.beginPath();
+            ctx.moveTo(300, 150);
+            ctx.lineTo(320, 120);
+            ctx.lineTo(340, 150);
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        // 色選択ボタンが押されたときの処理
+        function setColor(color) {
+            currentColor = color;
+            console.log("選択された色: " + currentColor);
+        }
+
+        // キャンバスがクリックされたときの処理（簡易的な塗りつぶし）
+        canvas.addEventListener('click', function(event) {
+            const rect = canvas.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            
+            // 簡易的に、クリックした場所に大きな円を描画
+            ctx.fillStyle = currentColor;
+            ctx.beginPath();
+            ctx.arc(x, y, 20, 0, Math.PI * 2); // 塗る範囲を大きくする
+            ctx.fill();
+        });
+
+        // ページ読み込み時に下絵を描画
+        window.onload = drawInitialOutline;
+    </script>
+</body>
+</html>
